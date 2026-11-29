@@ -17,6 +17,12 @@ HISTFILE=~/.zsh_history
 # Enable vi mode
 bindkey -v
 
+# allow to erase text with backspace after swtiching to cmd mode and back to ins
+bindkey -M viins '^?' backward-delete-char   # Backspace
+bindkey -M viins '^H' backward-delete-char   # Ctrl-H / some terminals' Backspace
+bindkey -M viins '^W' backward-kill-word
+bindkey -M viins '^U' backward-kill-line
+
 PROMPT_BASE=$'%{\033[01;32m%}%n@%{\033[01;31m%}%m:%{\033[33;01;34m%}%~ %{\033[33;1m%}>%{\033[01;32m%}>%{\033[33;01;34m%}>%{\033[m%} '
 CMD_PROMPT=$'%{\033[33;01m%}(cmd)%{\033[m%} '"${PROMPT_BASE}"
 INS_PROMPT=$'%{\033[01;32m%}(ins)%{\033[m%} '"${PROMPT_BASE}"
